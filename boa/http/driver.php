@@ -21,7 +21,11 @@ class driver extends base{
 	}
 	
 	public function get_body(){
-		return $this->result['body'];
+		if(array_key_exists('body', $this->result)){
+			return $this->result['body'];
+		}else{
+			return null;
+		}
 	}
 	
 	public function get_status(){
@@ -29,7 +33,11 @@ class driver extends base{
 	}
 	
 	public function get_error(){
-		return $this->result['msg'];
+		if(array_key_exists('msg', $this->result)){
+			return $this->result['msg'];
+		}else{
+			return null;
+		}
 	}
 }
 ?>

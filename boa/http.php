@@ -34,7 +34,7 @@ class http{
 
 	public function get_body($encode = null){//gzip, deflate
 		$str = $this->obj->get_body();
-		if($encode){
+		if($str && $encode){
 			$str = boa::archive()->decode($str, $encode);
 		}
 		return $str;

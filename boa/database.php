@@ -157,11 +157,13 @@ class database extends \boa\database\base{
 
 	private function sql($args){
 		$sql = array_shift($args);
+		if($sql === NULL) return '';
 		$sql = $this->prefix($sql);
+		$sql = str_replace('?', chr(8), $sql);
 		if(is_array($args)){
 			foreach($args as $arg){
 				$arg = is_null($arg) ? 'NULL' : $this->escape($arg);
-				$sql = preg_replace('/\?/', $arg, $sql, 1);
+				$sql = preg_replace('/'. chr(8) .'/', $arg, $sql, 1);
 			}
 		}
 		return $sql;

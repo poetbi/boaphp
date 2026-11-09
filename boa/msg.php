@@ -70,7 +70,13 @@ class msg{
 			$arr['msg'] = self::filter_path($str, false);
 			
 			$log = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS);
-			array_shift($log);
+			for($i = 0; $i < 2; $i++){
+				$v = current($log);
+				$fun = $v['function'];
+				$cls = $v['class'];
+				if($fun == 'setE' && $cls == 'boa\msg') array_shift($log);
+				if($fun == 'error' && $cls == 'boa\boa') array_shift($log);
+			}
 			if($line && isset($log[0]['line']) && $log[0]['line'] != $line){
 				array_unshift($log, ['file' => $file, 'line' => $line]);
 			}

@@ -66,9 +66,9 @@ class boa{
 			$arr = explode('.', "..$key");
 			$max = count($arr);
 			$env = [
-				'mod'  => $arr[$max - 3],
-				'con'  => $arr[$max - 2],
-				'act'  => $arr[$max - 1]
+				'mod' => $arr[$max - 3],
+				'con' => $arr[$max - 2],
+				'act' => $arr[$max - 1]
 			];
 			if(!$env['con']) $env['con'] = self::env('con');
 			if(!$env['mod']) $env['mod'] = self::env('mod');
@@ -102,6 +102,10 @@ class boa{
 
 	public static function env($k = null, $v = null){
 		$env = current(self::$env);
+		if(!array_key_exists('lng', $env)){
+			$max = count(self::$env) - 1;
+			$env['lng'] = self::$env[$max]['lng'];
+		}
 		switch(true){
 			case $k === null && $v === null:
 				return $env;

@@ -64,19 +64,22 @@ class cookie extends base{
 
 	private function enc($val){
 		$md5 = md5(SALT);
-		$num = ceil(strlen($val) / 32);
-		$key = str_repeat($md5, $num);
-
-		$val = base64_encode("$val" ^ $key);
-		return chr(8) . $val;
+		$num = strlen($val);
+		$str = '';
+		for($i = 0; $i < $num; $i++){
+			$str .= $val[$i] ^ $md5[$i % 32];
+		}
+		return chr(8) . base64_encode($str);
 	}
 
 	private function dec($val){
 		$val = base64_decode($val);
 		$md5 = md5(SALT);
-		$num = ceil(strlen($val) / 32);
-		$key = str_repeat($md5, $num);
-
-		return $val ^ $key;
+		$num = strlen($val);
+		$str = '';
+		for($i = 0; $i < $num; $i++){
+			$str .= $val[$i] ^ $md5[$i % 32];
+		}
+		return $str;
 	}
 }
